@@ -12,7 +12,7 @@ const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
 const goldTargets =
   ".btn-primary, .hero-card-badge, .about-badge, .lb-nav";
 const darkSections =
-  "#hero, .stats-bar, #servicos, #sobre, #contato, nav, .mobile-menu, .lightbox";
+  "#hero, .specialty-ticker, #servicos, #sobre, #contato, nav, .mobile-menu, .lightbox";
 
 if (!isTouch) {
   let mx = 0,
@@ -83,35 +83,6 @@ fadeEls.forEach((el) => revealObs.observe(el));
 setTimeout(() => {
   document.getElementById("heroCard").classList.add("visible");
 }, 1100);
-
-// ── COUNTERS ─────────────────────────────────────────────────────────────
-const counterObs = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((e) => {
-      if (!e.isIntersecting) return;
-      const el = e.target;
-      const target = el.dataset.target;
-      const suffix = el.dataset.suffix || "";
-      if (isNaN(parseInt(target))) {
-        el.textContent = target + suffix;
-        return;
-      }
-      const end = parseInt(target);
-      const step = Math.ceil(end / (1200 / 16));
-      let cur = 0;
-      const t = setInterval(() => {
-        cur = Math.min(cur + step, end);
-        el.textContent = cur + suffix;
-        if (cur >= end) clearInterval(t);
-      }, 16);
-      counterObs.unobserve(el);
-    });
-  },
-  { threshold: 0.5 },
-);
-document
-  .querySelectorAll(".stat-num")
-  .forEach((el) => counterObs.observe(el));
 
 // ── PORTFOLIO CLICKS ─────────────────────────────────────────────────────
 document

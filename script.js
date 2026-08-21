@@ -27,12 +27,20 @@ if (!isTouch) {
     glow.classList.toggle("solid", onDark);
   });
   document.addEventListener("mouseover", (e) => {
-    if (e.target.closest("a, button, .portfolio-card, .tag, .skill-item")) {
+    if (
+      e.target.closest(
+        "a, button, .portfolio-card, .tag, .skill-item, .hero-stack-card",
+      )
+    ) {
       glow.classList.add("active");
     }
   });
   document.addEventListener("mouseout", (e) => {
-    if (e.target.closest("a, button, .portfolio-card, .tag, .skill-item")) {
+    if (
+      e.target.closest(
+        "a, button, .portfolio-card, .tag, .skill-item, .hero-stack-card",
+      )
+    ) {
       glow.classList.remove("active");
     }
   });
@@ -81,7 +89,9 @@ fadeEls.forEach((el) => revealObs.observe(el));
 
 // ── HERO CARD REVEAL ─────────────────────────────────────────────────────
 setTimeout(() => {
-  document.getElementById("heroCard").classList.add("visible");
+  document
+    .querySelectorAll(".hero-stack-card")
+    .forEach((el) => el.classList.add("visible"));
 }, 1100);
 
 // ── PORTFOLIO CLICKS ─────────────────────────────────────────────────────

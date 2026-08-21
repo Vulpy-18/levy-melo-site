@@ -3,47 +3,48 @@ if (window.matchMedia("(pointer: fine)").matches) {
   document.body.classList.add("custom-cursor-active");
 }
 
-const dot = document.getElementById("cursorDot");
-const ring = document.getElementById("cursorRing");
+const glow = document.getElementById("cursorGlow");
 const isTouch = "ontouchstart" in window || navigator.maxTouchPoints > 0;
+
+// Sobre fundos dourados (mesmo dentro de seções escuras) o cursor precisa
+// inverter as cores pra não sumir; sobre seções escuras "puras" ele fica
+// sólido em dourado, como o cursor colorido do site antes do re-skin.
+const goldTargets =
+  ".btn-primary, .hero-card-badge, .about-badge, .lb-nav";
+const darkSections =
+  "#hero, .stats-bar, #servicos, #sobre, #contato, nav, .mobile-menu, .lightbox";
 
 if (!isTouch) {
   let mx = 0,
     my = 0,
-    rx = 0,
-    ry = 0;
+    gx = 0,
+    gy = 0;
   document.addEventListener("mousemove", (e) => {
     mx = e.clientX;
     my = e.clientY;
-    dot.style.left = mx + "px";
-    dot.style.top = my + "px";
+    const onGold = !!e.target.closest(goldTargets);
+    const onDark = !onGold && !!e.target.closest(darkSections);
+    glow.classList.toggle("solid", onDark);
   });
   document.addEventListener("mouseover", (e) => {
-    if (e.target.closest("a, button, .portfolio-card, tag")) {
-      ring.style.width = "52px";
-      ring.style.height = "52px";
-      ring.style.borderColor = "#c7251a";
-      dot.style.transform = "translate(-50%,-50%) scale(2)";
+    if (e.target.closest("a, button, .portfolio-card, .tag, .skill-item")) {
+      glow.classList.add("active");
     }
   });
   document.addEventListener("mouseout", (e) => {
-    if (e.target.closest("a, button, .portfolio-card, tag")) {
-      ring.style.width = "36px";
-      ring.style.height = "36px";
-      ring.style.borderColor = "rgba(199,37,26,0.5)";
-      dot.style.transform = "translate(-50%,-50%) scale(1)";
+    if (e.target.closest("a, button, .portfolio-card, .tag, .skill-item")) {
+      glow.classList.remove("active");
     }
   });
-  (function animRing() {
-    rx += (mx - rx) * 0.12;
-    ry += (my - ry) * 0.12;
-    ring.style.left = rx + "px";
-    ring.style.top = ry + "px";
-    requestAnimationFrame(animRing);
+  (function animGlow() {
+    gx += (mx - gx) * 0.15;
+    gy += (my - gy) * 0.15;
+    glow.style.left = gx + "px";
+    glow.style.top = gy + "px";
+    requestAnimationFrame(animGlow);
   })();
 } else {
-  dot.style.display = "none";
-  ring.style.display = "none";
+  glow.style.display = "none";
 }
 
 // ── NAV SCROLL ───────────────────────────────────────────────────────────
@@ -78,35 +79,10 @@ const revealObs = new IntersectionObserver(
 );
 fadeEls.forEach((el) => revealObs.observe(el));
 
-// ── TYPEWRITER ───────────────────────────────────────────────────────────
-const heroTitle = document.getElementById("heroTitle");
-const line1 = "VOCÊ CUIDA DA SAÚDE.";
-const line2 = "EU CUIDO DAS VENDAS.";
-let i = 0;
-const total = line1.length + line2.length;
-const typeInterval = setInterval(() => {
-  const typed =
-    i <= line1.length
-      ? line1.slice(0, i)
-      : line1 + "\n" + line2.slice(0, i - line1.length);
-  const parts = typed.split("\n");
-  heroTitle.innerHTML = parts
-    .map((line, idx) => {
-      const isLast = idx === parts.length - 1;
-      const cursor = isLast ? '<span class="cursor">|</span>' : "";
-      return idx === 1
-        ? `<div><span class="accent">${line}</span>${cursor}</div>`
-        : `<div>${line}${cursor}</div>`;
-    })
-    .join("");
-  i++;
-  if (i > total) clearInterval(typeInterval);
-}, 60);
-
 // ── HERO CARD REVEAL ─────────────────────────────────────────────────────
 setTimeout(() => {
   document.getElementById("heroCard").classList.add("visible");
-}, 1800);
+}, 1100);
 
 // ── COUNTERS ─────────────────────────────────────────────────────────────
 const counterObs = new IntersectionObserver(

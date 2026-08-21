@@ -3,12 +3,11 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Levy Melo — Desenvolvedor Digital</title>
-    <link rel="icon" type="image/png" href="fotos/favicon.png" />
+    <title>Levy Melo · Desenvolvedor Digital</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Syne:wght@400;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
@@ -18,15 +17,14 @@
     <div class="noise-overlay"></div>
 
     <!-- CUSTOM CURSOR -->
-    <div class="cursor-dot" id="cursorDot"></div>
-    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
 
     <!-- NAV -->
     <nav id="mainNav">
       <a href="#hero" class="nav-logo">LEVY<span>.</span>MELO</a>
       <ul class="nav-links">
-        <li><a href="#servicos">Serviços</a></li>
         <li><a href="#publico">Público</a></li>
+        <li><a href="#servicos">Serviços</a></li>
         <li><a href="#portfolio">Portfólio</a></li>
         <li><a href="#sobre">Sobre</a></li>
         <li><a href="#contato">Contato</a></li>
@@ -38,8 +36,8 @@
 
     <!-- MOBILE MENU -->
     <div class="mobile-menu" id="mobileMenu">
-      <a href="#servicos">Serviços</a>
       <a href="#publico">Público</a>
+      <a href="#servicos">Serviços</a>
       <a href="#portfolio">Portfólio</a>
       <a href="#sobre">Sobre</a>
       <a href="#contato">Contato</a>
@@ -54,27 +52,22 @@
     <!-- HERO -->
     <section id="hero">
       <div class="hero-bg-text">SISTEMAS</div>
-      <div
-        style="
-          position: absolute;
-          inset: 0;
-          overflow: hidden;
-          pointer-events: none;
-        "
-      >
-        <div class="scanline"></div>
-      </div>
 
       <div class="hero-content">
         <p class="hero-eyebrow">
           <span></span>
-          Dev de Sistemas · Saúde &amp; Terapias
+          Presença Digital para Saúde &amp; Terapias
         </p>
-        <h1 class="hero-title" id="heroTitle"></h1>
+        <h1 class="hero-title">
+          <span class="hero-line hero-line-1">VOCÊ CUIDA DA SAÚDE.</span>
+          <span class="hero-line hero-line-2 accent"
+            >EU CUIDO DAS VENDAS.</span
+          >
+        </h1>
         <p class="hero-desc">
-          Implemento a estrutura digital completa para profissionais da saúde e
-          terapias que querem escalar seus resultados, sem equipe, sem
-          complicação.
+          Construo a presença digital que transforma seu conhecimento em
+          pacientes e clientes, sem você precisar montar equipe nem entender
+          de tecnologia.
         </p>
         <div class="hero-btns">
           <a
@@ -89,8 +82,6 @@
 
       <div class="hero-card-wrap">
         <div class="hero-card" id="heroCard">
-          <div class="hero-card-corner-tl"></div>
-          <div class="hero-card-corner-br"></div>
           <div class="hero-card-badge">Disponível</div>
           <img src="fotos/foto-vulpy-perfil.jpeg" alt="Levy Melo" />
           <div class="hero-card-info">
@@ -121,10 +112,74 @@
       </div>
     </div>
 
+    <!-- AUDIENCE -->
+    <section id="publico" class="section-pad">
+      <div class="section-header fade-in">
+        <span class="sec-num">01</span>
+        <h2 class="sec-title">FEITO PRA <span class="accent">VOCÊ</span></h2>
+        <div class="sec-line"></div>
+      </div>
+      <div class="grid-audience">
+        <div class="fade-in">
+          <p class="audience-desc">
+            Se você é profissional da saúde ou terapias e sabe que precisa de
+            presença digital para crescer, mas não tem tempo, habilidade ou
+            equipe, esse trabalho foi feito pra você.
+          </p>
+          <div class="tags-wrap">
+            <span class="tag">Psicólogos</span
+            ><span class="tag">Nutricionistas</span
+            ><span class="tag">Terapeutas</span
+            ><span class="tag">Coaches de Saúde</span
+            ><span class="tag">Médicos</span
+            ><span class="tag">Fisioterapeutas</span
+            ><span class="tag">Enfermeiros</span
+            ><span class="tag">Acupunturistas</span
+            ><span class="tag">Fonoaudiólogos</span
+            ><span class="tag">Farmacêuticos</span
+            ><span class="tag">Instrutores de Yoga</span
+            ><span class="tag">Outros terapeutas</span>
+          </div>
+        </div>
+        <div class="fade-in">
+          <div class="pain-item" style="transform: translateX(0px)">
+            <span class="pain-icon bad">✗</span>
+            <p class="pain-text">
+              Não sabe criar conteúdo digital que vende de verdade
+            </p>
+          </div>
+          <div class="pain-item" style="transform: translateX(5px)">
+            <span class="pain-icon bad">✗</span>
+            <p class="pain-text">
+              Não tem habilidades técnicas de design, edição ou automação
+            </p>
+          </div>
+          <div class="pain-item" style="transform: translateX(10px)">
+            <span class="pain-icon bad">✗</span>
+            <p class="pain-text">
+              Não tem paciência ou tempo para aprender ferramentas complexas
+            </p>
+          </div>
+          <div class="pain-item" style="transform: translateX(15px)">
+            <span class="pain-icon bad">✗</span>
+            <p class="pain-text">
+              Não tem equipe para executar e não quer montar uma
+            </p>
+          </div>
+          <div class="pain-item good" style="transform: translateX(20px)">
+            <span class="pain-icon good">✓</span>
+            <p class="pain-text good">
+              Você só quer vender e escalar, o resto é comigo.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- SERVICES -->
     <section id="servicos" class="section-pad">
       <div class="section-header fade-in">
-        <span class="sec-num">01</span>
+        <span class="sec-num">02</span>
         <h2 class="sec-title">O QUE <span class="accent">ENTREGO</span></h2>
         <div class="sec-line"></div>
       </div>
@@ -164,8 +219,8 @@
           <span class="service-icon">⚙️</span>
           <div class="service-name">Personalização Kiwify</div>
           <p class="service-desc">
-            Checkout customizado, capas de aulas e módulos, pronto para
-            vender.
+            Checkout personalizado, capas de aulas e módulos, tudo pronto
+            para vender.
           </p>
         </div>
         <div class="service-card fade-in">
@@ -186,69 +241,6 @@
             Cada serviço pode ser contratado individualmente ou combinado. Você
             vende enquanto atende.
           </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- AUDIENCE -->
-    <section id="publico" class="section-pad">
-      <div class="section-header fade-in">
-        <span class="sec-num">02</span>
-        <h2 class="sec-title">FEITO PRA <span class="accent">VOCÊ</span></h2>
-        <div class="sec-line"></div>
-      </div>
-      <div class="grid-audience">
-        <div class="fade-in">
-          <p class="audience-desc">
-            Se você é profissional da saúde ou terapias e sabe que precisa de
-            presença digital para crescer, mas não tem tempo, habilidade ou
-            equipe, esse trabalho foi feito pra você.
-          </p>
-          <div class="tags-wrap">
-            <span class="tag">Psicólogos</span
-            ><span class="tag">Nutricionistas</span
-            ><span class="tag">Terapeutas</span
-            ><span class="tag">Coaches de Saúde</span
-            ><span class="tag">Médicos</span
-            ><span class="tag">Fisioterapeutas</span
-            ><span class="tag">Enfermeiros</span
-            ><span class="tag">Acupunturistas</span
-            ><span class="tag">Fonoaudiólogos</span
-            ><span class="tag">Farmacêuticos</span><span class="tag">Yoga</span
-            ><span class="tag">Outros terapeutas</span>
-          </div>
-        </div>
-        <div class="fade-in">
-          <div class="pain-item" style="transform: translateX(0px)">
-            <span class="pain-icon bad">✗</span>
-            <p class="pain-text">
-              Não sabe criar conteúdo digital que vende de verdade
-            </p>
-          </div>
-          <div class="pain-item" style="transform: translateX(5px)">
-            <span class="pain-icon bad">✗</span>
-            <p class="pain-text">
-              Não tem habilidades técnicas de design, edição ou automação
-            </p>
-          </div>
-          <div class="pain-item" style="transform: translateX(10px)">
-            <span class="pain-icon bad">✗</span>
-            <p class="pain-text">
-              Não tem paciência ou tempo para aprender ferramentas complexas
-            </p>
-          </div>
-          <div class="pain-item" style="transform: translateX(15px)">
-            <span class="pain-icon bad">✗</span>
-            <p class="pain-text">
-              Não tem equipe para executar, e não quer montar uma
-            </p>
-          </div>
-          <div class="pain-item good" style="transform: translateX(20px)">
-            <span class="pain-icon good">✓</span>
-            <p class="pain-text good">
-              Você só quer vender e escalar, o resto é comigo.
-            </p>
-          </div>
         </div>
       </div>
     </section>
@@ -378,7 +370,7 @@
                 <div class="portfolio-bg" style="background-image: url('fotos/carrossel-1/1.webp');"></div>
                <div class="portfolio-overlay">
                  <div class="portfolio-cat">Série de Carrossel</div>
-                 <div class="portfolio-name">Carrossel · Terapêuta</div>
+                 <div class="portfolio-name">Carrossel · Terapeuta</div>
                </div>
             </div>
 
@@ -402,7 +394,7 @@
                 <div class="portfolio-bg" style="background-image: url('fotos/carrossel-2/1.webp');"></div>
                <div class="portfolio-overlay">
                  <div class="portfolio-cat">Série de Carrossel</div>
-                 <div class="portfolio-name">Carrossel Black · Terapêuta</div>
+                 <div class="portfolio-name">Carrossel Black · Terapeuta</div>
                </div>
             </div>
 
@@ -419,7 +411,7 @@
                 <div class="portfolio-bg" style="background-image: url('fotos/reels-marcos-1.webp');"></div>
                <div class="portfolio-overlay">
                  <div class="portfolio-cat">Edição de Reels</div>
-                 <div class="portfolio-name">Reels · Terapêuta</div>
+                 <div class="portfolio-name">Reels · Marcos, Terapeuta</div>
                </div>
             </div>
 
@@ -429,7 +421,7 @@
                 <div class="portfolio-bg" style="background-image: url('fotos/reels-marcos-2.webp');"></div>
                <div class="portfolio-overlay">
                  <div class="portfolio-cat">Edição de Reels</div>
-                 <div class="portfolio-name">Reels · Terapêuta</div>
+                 <div class="portfolio-name">Reels · Marcos, Terapeuta</div>
                </div>
             </div>
 
@@ -439,7 +431,7 @@
                 <div class="portfolio-bg" style="background-image: url('fotos/reels-robson.webp');"></div>
                <div class="portfolio-overlay">
                  <div class="portfolio-cat">Edição de Reels</div>
-                 <div class="portfolio-name">Reels · Terapêuta</div>
+                 <div class="portfolio-name">Reels · Robson, Terapeuta</div>
                </div>
             </div>
 
@@ -447,7 +439,7 @@
         </div>
 
         <div class="portfolio-group fade-in">
-          <h3 class="portfolio-group-title">DESIGNS DE PLATAFORMA</h3>
+          <h3 class="portfolio-group-title">PERSONALIZAÇÃO KIWIFY</h3>
           <div class="grid-portfolio">
             
             <div class="portfolio-card" 
@@ -456,7 +448,7 @@
                 <div class="portfolio-bg" style="background-image: url('fotos/print-kiwify-robson.webp');"></div>
                <div class="portfolio-overlay">
                  <div class="portfolio-cat">Kiwify</div>
-                 <div class="portfolio-name">Área de Membros Completa</div>
+                 <div class="portfolio-name">Área de Membros · Apometria LAG</div>
                </div>
             </div>
 
@@ -466,7 +458,7 @@
                 <div class="portfolio-bg" style="background-image: url('fotos/print-kiwify-pins.webp');"></div>
                <div class="portfolio-overlay">
                  <div class="portfolio-cat">Kiwify</div>
-                 <div class="portfolio-name">Área de Membros Completa</div>
+                 <div class="portfolio-name">Área de Membros · PINS</div>
                </div>
             </div>
 
@@ -558,7 +550,7 @@
         <div class="fade-in">
           <h2 class="about-name">LEVY<br />MELO</h2>
           <p class="about-title">
-            Dev de Sistemas · Especialista em Presença Digital para Saúde
+            Especialista em Presença Digital para Saúde · Dev de Sistemas
           </p>
           <p class="about-text">
             Sou desenvolvedor de sistemas especializado na estruturação digital
@@ -566,8 +558,8 @@
             tecnologia, design e estratégia de marketing.
           </p>
           <p class="about-text">
-            Cada especialidade foi construída de forma prática. Hoje, ofereço um
-            serviço completo e personalizado, sem enrolação, sem linguagem
+            Cada especialidade foi construída na prática. Hoje, ofereço um
+            serviço completo e personalizado, direto ao ponto e sem linguagem
             técnica. Só você, eu e resultado.
           </p>
           <div class="grid-skills">
@@ -578,7 +570,7 @@
               <span class="skill-dot"></span>Design Gráfico
             </div>
             <div class="skill-item">
-              <span class="skill-dot"></span>Personalização de Plataformas
+              <span class="skill-dot"></span>Personalização Kiwify
             </div>
             <div class="skill-item">
               <span class="skill-dot"></span>Páginas de Vendas
@@ -597,7 +589,6 @@
 
     <!-- CTA -->
     <section id="contato" class="section-pad">
-      <div class="cta-bg-text">VAMOS?</div>
       <div class="cta-inner">
         <p class="cta-pre fade-in">Próximo passo</p>
         <h2 class="cta-title fade-in">PRONTO PARA<br />ESCALAR?</h2>
@@ -618,28 +609,31 @@
 
     <!-- FOOTER -->
     <footer>
-      <div class="footer-inner">
-        <a href="#hero" class="footer-logo">LEVY<span>.</span>MELO</a>
-        <div class="footer-links">
-          <a
-            href="https://www.instagram.com/levyomelo"
-            target="_blank"
-            class="footer-link"
-            ><span>📸</span>@levyomelo</a
-          >
+      <div class="footer-row">
+        <div class="footer-contacts">
           <a
             href="https://wa.me/5585984035152"
             target="_blank"
-            class="footer-link"
-            ><span>📲</span>+55 85 98403-5152</a
+            class="footer-contact"
+            >WhatsApp</a
           >
-          <a href="mailto:levyoliveiramelo@gmail.com" class="footer-link"
-            ><span>✉️</span>levyoliveiramelo@gmail.com</a
+          <span class="footer-sep">|</span>
+          <a
+            href="https://www.instagram.com/levyomelo"
+            target="_blank"
+            class="footer-contact"
+            >@levyomelo</a
+          >
+          <span class="footer-sep">|</span>
+          <a
+            href="mailto:levyoliveiramelo@gmail.com"
+            class="footer-contact"
+            >levyoliveiramelo@gmail.com</a
           >
         </div>
-      </div>
-      <div class="footer-copy">
-        © 2026 Levy Melo · Dev de Sistemas · Todos os direitos reservados
+        <div class="footer-credit">
+          <span class="footer-copy">© 2026 Levy Melo, Todos os direitos reservados.</span>
+        </div>
       </div>
     </footer>
 

@@ -102,6 +102,8 @@ body.custom-cursor-active .skill-item {
    so it stays visible on burgundy, beige AND the gold buttons alike */
 .cursor-glow {
   position: fixed;
+  top: 0;
+  left: 0;
   width: 16px;
   height: 16px;
   border-radius: 50%;
@@ -109,7 +111,8 @@ body.custom-cursor-active .skill-item {
   mix-blend-mode: difference;
   pointer-events: none;
   z-index: 99999;
-  transform: translate(-50%, -50%);
+  will-change: transform;
+  transform: translate3d(0, 0, 0) translate(-50%, -50%);
   transition:
     width 0.25s ease,
     height 0.25s ease,
@@ -563,20 +566,24 @@ nav.scrolled {
   transform: translateX(2px);
 }
 
-/* ── ESPECIALIDADES (TICKER) ── */
+/* ── ESPECIALIDADES ── */
+/* Linha estática, sem nenhuma animação contínua — zero custo em repouso. */
 .specialty-ticker {
-  overflow: hidden;
   background: var(--burgundy-800);
   border-top: 1px solid var(--burgundy-700);
   border-bottom: 1px solid var(--burgundy-700);
-  padding: 0.9rem 0;
+  padding: 0.9rem var(--pad);
 }
-.specialty-ticker-track {
+.specialty-rotator {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   align-items: center;
-  gap: 0.9rem;
-  width: max-content;
-  animation: ticker 32s linear infinite;
+  row-gap: 0.5em;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.specialty-item {
   font-family: "Manrope", sans-serif;
   font-weight: 600;
   font-size: 0.72rem;
@@ -585,21 +592,10 @@ nav.scrolled {
   color: var(--cream-muted);
   white-space: nowrap;
 }
-.tick-sep {
+.specialty-item:not(:last-child)::after {
+  content: "•";
   color: var(--gold);
-}
-@keyframes ticker {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .specialty-ticker-track {
-    animation: none;
-  }
+  margin: 0 0.9rem;
 }
 
 /* ── SERVICES ── */
@@ -780,10 +776,17 @@ nav.scrolled {
   font-weight: 600;
   font-size: 2.2rem;
   color: var(--ink);
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.5rem;
   padding-left: 1rem;
   border-left: 4px solid var(--gold-deep);
   letter-spacing: 0.01em;
+}
+.portfolio-group-hint {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  padding-left: 1rem;
+  margin-bottom: 1.5rem;
 }
 
 .portfolio-card {

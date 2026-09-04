@@ -47,8 +47,9 @@ if (!isTouch) {
   (function animGlow() {
     gx += (mx - gx) * 0.15;
     gy += (my - gy) * 0.15;
-    glow.style.left = gx + "px";
-    glow.style.top = gy + "px";
+    // translate3d (em vez de left/top) mantém a animação no compositor da
+    // GPU, evitando recálculo de layout a cada frame.
+    glow.style.transform = `translate3d(${gx}px, ${gy}px, 0) translate(-50%, -50%)`;
     requestAnimationFrame(animGlow);
   })();
 } else {
